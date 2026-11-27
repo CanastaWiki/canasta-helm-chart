@@ -63,3 +63,29 @@ Content volumes (extensions, images, skins and public assets) use
 `ReadWriteMany` claims on a multi-node cluster, so they need a storage class
 that supports it, such as NFS. See
 `ansible-reference/playbooks/storage_setup_nfs.yml`.
+
+## Known problems
+
+These were open in the Canasta-CLI repository when Kubernetes support was
+removed. They are closed there as not planned, but still apply to these
+files. The `k8s` label in that repository lists every Kubernetes issue.
+
+Security:
+
+- [Unauthenticated pushes to the in-cluster registry, and a shared image name for build-from instances](https://github.com/CanastaWiki/Canasta-CLI/issues/1641)
+- [No NetworkPolicies isolate instances on a shared cluster](https://github.com/CanastaWiki/Canasta-CLI/issues/1643)
+- [Unencrypted flannel VXLAN traffic, and no firewall on the cluster ports](https://github.com/CanastaWiki/Canasta-CLI/issues/1626)
+- [NFS exports use `no_root_squash` and include pod CIDRs](https://github.com/CanastaWiki/Canasta-CLI/issues/1642)
+
+Scheduling:
+
+- [No nodeSelector, tolerations or affinity in the chart](https://github.com/CanastaWiki/Canasta-CLI/issues/1476)
+- [No PodDisruptionBudgets, so a drain can evict the whole web tier](https://github.com/CanastaWiki/Canasta-CLI/issues/1478)
+
+Running it:
+
+- [MariaDB never starts on Ubuntu 26.04 hosts](https://github.com/CanastaWiki/Canasta-CLI/issues/2470)
+- [Web pods run `update.php` at every start](https://github.com/CanastaWiki/Canasta-CLI/issues/2417)
+- [Backup job kubectl image and Argo CD SOPS sidecar image not pinned together](https://github.com/CanastaWiki/Canasta-CLI/issues/2491)
+- [Replacing Traefik with the HAProxy ingress controller](https://github.com/CanastaWiki/Canasta-CLI/issues/2074)
+- [The pinned k3s and Helm versions need bumping](https://github.com/CanastaWiki/Canasta-CLI/issues/1380)
